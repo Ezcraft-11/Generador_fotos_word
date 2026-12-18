@@ -1,33 +1,35 @@
-# Organizador de Fotos a Word
+# Generador de fotos a Word 🖼️➡️📄
 
-Herramienta para convertir imágenes y organizar automáticamente en un documento de Word con una caudricula 2x2 en orientación horizontal.
+Herramienta en Python que acomoda tus fotos automáticamente en documentos de Word, en una **cuadrícula de 2×2 en hoja horizontal**, lista para imprimir.
 
-## Características
+## Por qué lo hice
 
-* Conviete archivos '.heic' a '.jpg' con ```Convertir_heic_a_jpg.py```
-* Generación de un archivo Word independiente por cada 4 fotos
+Acomodar fotos una por una en Word es lento y aburrido. Con este programa solo pones las fotos en una carpeta y él arma los documentos.
 
-## Descarga rápida
+## Qué hace
 
-### Para convertir .heic a .png
-1. Ve a la sección **Releases** en la barra lateral derecha de este repositorio.
-2. Descarga el archivo `.exe`.
-3. Crea una carpeta llamada `mis_fotos` en la misma ubicación del ejecutable y guardatus fotos ahí.
-4. Ejecuta el programa.
+- **Convierte fotos `.heic`** (las del iPhone) a `.jpg` con `Convertir_heic_a_jpg.py`.
+- **Genera un documento Word por cada 4 fotos**, ya acomodadas, con `Generador_word.py`.
+- Los dos pasos se conectan: la conversión deja las fotos en `Fotos_JPG`, que es justo la carpeta que usa el generador.
 
-### Para Generar Word
-1. Ve a la sección **Releases** en la barra lateral derecha de este repositorio.
-2. Descarga el archivo `.exe`.
-3. Crea una carpeta llamada `Fotos_JPG` en la misma ubicación del ejecutable y guardatus fotos ahí.
-4. Ejecuta el programa.
+## Descarga rápida (sin instalar Python)
 
-## Uso con Python
-1. Clona el repo
-2. Instala las dependencias:
+1. Ve a la sección **Releases**, en la barra derecha de este repositorio, y descarga el `.exe` que necesites.
+2. Junto al `.exe`, crea la carpeta de fotos:
+   - Para convertir de `.heic` a `.jpg`: una carpeta llamada `mis_fotos`.
+   - Para generar los Word: una carpeta llamada `Fotos_JPG`.
+3. Guarda tus fotos en esa carpeta y abre el programa.
+
+## Usarlo con Python
+
 ```bash
+git clone https://github.com/Ezcraft-11/Generador_fotos_word.git
+cd Generador_fotos_word/Ordenar_fotos_word
 pip install -r requirements.txt
+python Convertir_heic_a_jpg.py   # opcional: convierte .heic a .jpg
+python Generador_word.py         # arma los documentos de Word
 ```
-3. Ejecuta el script:
-```bash
-python main.py
-```
+
+## Tecnologías
+
+Python · python-docx · Pillow · pillow-heif · PyInstaller (para los `.exe`)
